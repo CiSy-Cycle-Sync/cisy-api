@@ -36,6 +36,14 @@ cisy-api/
 - Our first endpoint is a simple `GET /api/v1/name` as prove of concept.
 
 # Getting Started
+- Start docker container
+```bash
+docker build -t cisy-api .
+docker run --rm -p 8000:8000 cisy-api
+# When code chances
+docker build
+```
+- Run locally
 ``` bash
 python -m venv .venv
 source .venv/bin/activate
