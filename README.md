@@ -30,4 +30,18 @@ cisy-api/
 │
 └── alembic/
 ```
-- Wrong imports could later be found with `import-linter`
+- Wrong imports could later be found with `import-linter`.
+## API
+- We use FastAPI as easy Api for our flutter app.
+- Our first endpoint is a simple `GET /api/v1/name` as prove of concept.
+
+# Getting Started
+``` bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Start FastAPI from repo root
+fastapi dev app/main.py
+```
+
