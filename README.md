@@ -16,6 +16,8 @@ cisy-api/
 │   │   └── use_cases/
 │   │
 │   ├── ports/
+│   │   ├── inbound/                # driving
+│   │   └── outbound/               # driven
 │   │
 │   ├── adapters/
 │   │   ├── inbound/                # driving
@@ -35,7 +37,8 @@ cisy-api/
 ## API
 - We use FastAPI as easy Api for our flutter app.
 - API docs: `http://localhost:8000/docs`
-- Health check: `GET http://localhost:8000/api/v1/health`
+- App Health check: `GET http://localhost:8000/api/v1/health`
+- Db Health check: `GET http://localhost:8000/api/v1/health/db`
 
 # Getting Started
 Create local environment file:
