@@ -35,7 +35,7 @@ cisy-api/
 ## API
 - We use FastAPI as easy Api for our flutter app.
 - API docs: `http://localhost:8000/docs`
-- Our first endpoint is a simple `GET /api/v1/name` as prove of concept.
+- Health check: `GET http://localhost:8000/api/v1/health`
 
 # Getting Started
 Create local environment file:
