@@ -52,6 +52,13 @@ To delete the database:
 ```bash
 docker compose down -v
 ```
+To test Postgress database. Start docker, then:
+```bash
+docker compose exec db psql -U cisy -d cisy
+```
+- `psql`: Postgres command-line client
+- `-U`: user
+- `-d`: database name
 ## Run locally without Docker
 ``` bash
 python -m venv .venv
