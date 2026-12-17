@@ -1,3 +1,4 @@
 APP_NAME = "CiSy API"
 APP_VERSION = "0.1.0"
 API_PREFIX = "/api/v1"
+USER_ID_HEADER = "X-User-Id"
