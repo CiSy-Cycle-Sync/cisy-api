@@ -8,7 +8,8 @@ services:
       POSTGRES_HOST: db
     volumes:
       - ./app:/code/app
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      - ./alembic:/code/alembic
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     depends_on:
       db:
         condition: service_healthy
