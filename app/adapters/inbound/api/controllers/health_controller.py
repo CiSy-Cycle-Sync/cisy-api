@@ -3,7 +3,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.adapters.inbound.api.dependencies.health_dependencies import get_check_health_use_case
 from app.adapters.inbound.api.schemas.health_schemas import (
     DatabaseHealthResponse,
-    HealthResponse,
 )
 from app.ports.inbound.check_health_port import CheckHealthPort
 
