@@ -40,6 +40,47 @@ cisy-api/
 - App Health check: `GET http://localhost:8000/api/v1/health`
 - Db Health check: `GET http://localhost:8000/api/v1/health/db`
 
+### Endpoints
+All paths start with `/api/v1`. Dates are always `yyyy-MM-dd`.
+
+| Method | Path | Query | Body | Response |
+|---|---|---|---|---|
+| GET | `/health` | – | – | `200 {"status": "ok"}` |
+| GET | `/health/db` | – | – | `200 {"status": "ok", "database": "ok"}` / `503` |
+| GET | `/period-days` | `from` (optional), `to` (optional) | – | `200 [{"date": "2026-12-14"}, ...]` |
+| PUT | `/period-days/{yyyy-MM-dd}` | – | – | `204` |
+| DELETE | `/period-days/{yyyy-MM-dd}` | – | – | `204` |
+
+**User:** every `/period-days` request needs the header `X-User-Id: <user-id>`, otherwise `401`. (Placeholder until Clerk; later `Authorization: Bearer <token>`.)
+
+**`GET /period-days`**
+- Returns only the days of the user, sorted by date (oldest first).
+- `from` and `to` are inclusive and can be used alone or together, e.g. `?from=2026-12-01&to=2026-12-31`.
+- `from` after `to` → `400`. Invalid date → `422`.
+
+**`PUT /period-days/{yyyy-MM-dd}`**
+- Marks the day. Sending the same day twice changes nothing.
+- Future days are allowed.
+
+**`DELETE /period-days/{yyyy-MM-dd}`**
+- Removes the day. Deleting a missing day is not an error.
+
+Example:
+```bash
+curl -X PUT    -H "X-User-Id: dev-user" http://localhost:8000/api/v1/period-days/2026-12-14
+curl           -H "X-User-Id: dev-user" "http://localhost:8000/api/v1/period-days?from=2026-12-01"
+curl -X DELETE -H "X-User-Id: dev-user" http://localhost:8000/api/v1/period-days/2026-12-14
+```
+
+## Database migrations (Alembic)
+- Alembic creates and changes the database tables. Every change is a file in `alembic/versions/`.
+- Migrations run automatically when the `api` container starts (`alembic upgrade head`).
+- After changing a model in `app/adapters/outbound/persistence/models.py`, create a new migration:
+```bash
+docker compose exec api alembic revision --autogenerate -m "describe change"
+```
+- Check the generated file in `alembic/versions/`, then restart the container.
+
 # Getting Started
 Create local environment file:
 ```bash
@@ -68,6 +109,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
+alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
