@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "9b448f9c-7ca5-40cb-8183-8f1ac4de2171",
+    "name": "CiSy API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39461787",
+    "_collection_link": "https://go.postman.co/collection/39461787-9b448f9c-7ca5-40cb-8183-8f1ac4de2171?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetHealth",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/health",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetHealthDb",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/health/db",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "health",
+            "db"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetPeriodDays",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "1",
+            "description": "Placeholder until Clerk Bearer Token"
+          }
+        ],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/period-days",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "period-days"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PutPeriodDay",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "1",
+            "description": "Placeholder until Clerk Bearer Token"
+          }
+        ],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/period-days/2026-12-17",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "period-days",
+            "2026-12-17"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeletePeriodDay",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "1",
+            "description": "Placeholder until Clerk Bearer Token"
+          }
+        ],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/period-days/2026-12-17",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "period-days",
+            "2026-12-17"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "dev-url",
+      "value": ""
+    },
+    {
+      "key": "docker-url",
+      "value": ""
+    },
+    {
+      "key": "path",
+      "value": ""
+    },
+    {
+      "key": "address",
+      "value": ""
+    },
+    {
+      "key": "port",
+      "value": ""
+    }
+  ]
+}
