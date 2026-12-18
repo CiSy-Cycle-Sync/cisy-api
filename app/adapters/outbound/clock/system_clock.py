@@ -1,8 +1,6 @@
 from datetime import datetime, timezone
 
-from app.ports.outbound.clock_port import ClockPort
 
-
-class SystemClock(ClockPort):
+class SystemClock:
     def now(self) -> datetime:
         return datetime.now(timezone.utc)

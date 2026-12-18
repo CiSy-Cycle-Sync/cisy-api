@@ -1,7 +1,6 @@
-from abc import ABC, abstractmethod
 from datetime import datetime
+from typing import Protocol
 
 
-class ClockPort(ABC):
-    @abstractmethod
+class ClockPort(Protocol):
     def now(self) -> datetime: ...

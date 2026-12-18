@@ -1,14 +1,11 @@
-from abc import ABC, abstractmethod
+from typing import Protocol
 
 from app.domain.models.user import User
 
 
-class UserRepositoryPort(ABC):
-    @abstractmethod
+class UserRepositoryPort(Protocol):
     async def save(self, user: User) -> None: ...
 
-    @abstractmethod
     async def get_by_id(self, user_id: str) -> User | None: ...
 
-    @abstractmethod
     async def update(self, user: User) -> None: ...
