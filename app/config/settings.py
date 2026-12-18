@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+    clerk_issuer: str
+    clerk_jwks_url: str
 
     @property
     def database_url(self) -> str:
