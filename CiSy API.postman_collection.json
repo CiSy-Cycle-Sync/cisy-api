@@ -53,7 +53,7 @@
         "header": [
           {
             "key": "X-User-Id",
-            "value": "1",
+            "value": "dev-user",
             "description": "Placeholder until Clerk Bearer Token"
           }
         ],
@@ -66,6 +66,18 @@
           "path": [
             "{{path}}",
             "period-days"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-12-14",
+              "disabled": true
+            },
+            {
+              "key": "to",
+              "value": "2026-12-15",
+              "disabled": true
+            }
           ]
         }
       },
@@ -78,12 +90,12 @@
         "header": [
           {
             "key": "X-User-Id",
-            "value": "1",
+            "value": "dev-user",
             "description": "Placeholder until Clerk Bearer Token"
           }
         ],
         "url": {
-          "raw": "{{address}}:{{port}}/{{path}}/period-days/2026-12-17",
+          "raw": "{{address}}:{{port}}/{{path}}/period-days/2026-12-01",
           "host": [
             "{{address}}"
           ],
@@ -91,7 +103,7 @@
           "path": [
             "{{path}}",
             "period-days",
-            "2026-12-17"
+            "2026-12-01"
           ]
         }
       },
@@ -122,27 +134,55 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "GetCycleStats",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-User-Id",
+            "value": "dev-user",
+            "description": "Placeholder until Clerk Bearer Token"
+          }
+        ],
+        "url": {
+          "raw": "{{address}}:{{port}}/{{path}}/cycle-stats?today=2026-12-18",
+          "host": [
+            "{{address}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "{{path}}",
+            "cycle-stats"
+          ],
+          "query": [
+            {
+              "key": "today",
+              "value": "2026-12-18"
+            },
+            {
+              "key": "cycles",
+              "value": "2",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
-    {
-      "key": "dev-url",
-      "value": ""
-    },
-    {
-      "key": "docker-url",
-      "value": ""
-    },
-    {
-      "key": "path",
-      "value": ""
-    },
     {
       "key": "address",
       "value": ""
     },
     {
       "key": "port",
+      "value": ""
+    },
+    {
+      "key": "path",
       "value": ""
     }
   ]

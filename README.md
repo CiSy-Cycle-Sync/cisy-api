@@ -50,8 +50,9 @@ All paths start with `/api/v1`. Dates are always `yyyy-MM-dd`.
 | GET | `/period-days` | `from` (optional), `to` (optional) | – | `200 [{"date": "2026-12-14"}, ...]` |
 | PUT | `/period-days/{yyyy-MM-dd}` | – | – | `204` |
 | DELETE | `/period-days/{yyyy-MM-dd}` | – | – | `204` |
+| GET | `/cycle-stats` | `today` (required), `cycles` (optional) | – | `200 {"lastPeriodStart": "2026-12-13", "averageCycleLength": 29, "averagePeriodLength": 5, "cycleCount": 6, "periodCount": 6}` |
 
-**User:** every `/period-days` request needs the header `X-User-Id: <user-id>`, otherwise `401`. (Placeholder until Clerk; later `Authorization: Bearer <token>`.)
+**User:** every `/period-days` and `/cycle-stats` request needs the header `X-User-Id: <user-id>`, otherwise `401`. (Placeholder until Clerk; later `Authorization: Bearer <token>`.)
 
 **`GET /period-days`**
 - Returns only the days of the user, sorted by date (oldest first).
