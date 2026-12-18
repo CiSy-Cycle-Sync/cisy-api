@@ -4,3 +4,5 @@ pydantic-settings==2.16.3
 asyncpg==0.32.0
 SQLAlchemy[asyncio]==2.1.9
 alembic>=1.16,<2
+cryptography==51.0.1
+PyJWT==2.15.1
