@@ -52,7 +52,7 @@ All paths start with `/api/v1`. Dates are always `yyyy-MM-dd`.
 | DELETE | `/period-days/{yyyy-MM-dd}` | – | – | `204` |
 | GET | `/cycle-stats` | `today` (required), `cycles` (optional) | – | `200 {"lastPeriodStart": "2026-12-13", "averageCycleLength": 29, "averagePeriodLength": 5, "cycleCount": 6, "periodCount": 6}` |
 
-**User:** every `/period-days` and `/cycle-stats` request needs the header `X-User-Id: <user-id>`, otherwise `401`. (Placeholder until Clerk; later `Authorization: Bearer <token>`.)
+**Auth:** every `/period-days`, `/cycle-stats` and `/users/me` request needs a Clerk session token in the header `Authorization: Bearer <token>`, otherwise `401`. The backend verifies the token (RS256, issuer, expiry) and uses its `sub` claim as the user ID. Set `CLERK_ISSUER` and `CLERK_JWKS_URL` in `.env`.
 
 **`GET /period-days`**
 - Returns only the days of the user, sorted by date (oldest first).
@@ -68,9 +68,10 @@ All paths start with `/api/v1`. Dates are always `yyyy-MM-dd`.
 
 Example:
 ```bash
-curl -X PUT    -H "X-User-Id: dev-user" http://localhost:8000/api/v1/period-days/2026-12-14
-curl           -H "X-User-Id: dev-user" "http://localhost:8000/api/v1/period-days?from=2026-12-01"
-curl -X DELETE -H "X-User-Id: dev-user" http://localhost:8000/api/v1/period-days/2026-12-14
+TOKEN=<clerk-session-token>
+curl -X PUT    -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/v1/period-days/2026-12-14
+curl           -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/v1/period-days?from=2026-12-01"
+curl -X DELETE -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/v1/period-days/2026-12-14
 ```
 
 ## Database migrations (Alembic)
